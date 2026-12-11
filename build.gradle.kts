@@ -2,4 +2,7 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+    // Makes the Google services plugin available to modules without applying it here
+    alias(libs.plugins.google.services) apply false
+
 }

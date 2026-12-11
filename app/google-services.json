@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "783896321576",
+    "project_id": "customerb-sensor-tracker",
+    "storage_bucket": "customerb-sensor-tracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:783896321576:android:b497f8bce52ffd95f41f1d",
+        "android_client_info": {
+          "package_name": "com.example.customer_balance_sensor_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDglitkdCubRMGFDAB5EAU3zPXyvTnuc8s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

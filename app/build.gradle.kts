@@ -1,12 +1,15 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // Applies the plugin so google-services.json is processed at build time
+    alias(libs.plugins.google.services)
 }
 
 android {
     namespace = "com.example.customer_balance_sensor_tracker"
     compileSdk {
         version = release(37)
+
     }
 
     defaultConfig {
@@ -51,4 +54,8 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Imports the BoM so Firebase libraries below don't need individual versions
+    implementation(platform(libs.firebase.bom))
+    // Adds Cloud Firestore for storing and reading customers
+    implementation(libs.firebase.firestore)
 }
