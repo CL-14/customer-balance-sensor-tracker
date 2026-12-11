@@ -1,6 +1,5 @@
-package com.example.customer_balance_sensor_tracker.Data
+package com.example.customer_balance_sensor_tracker.data
 
-import com.example.customer_balance_sensor_tracker.data.Customer
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 import com.google.firebase.firestore.Source
@@ -34,5 +33,25 @@ class CustomerRepository {
         }
         // Sends the batch and waits for Firestore to confirm
         batch.commit().await()
+    }
+
+    // Saves a new customer using the next free id and returns it
+    suspend fun addCustomer(name: String, location: String, balance: Double): Customer {
+        // Reads all customers from the server to find the highest id in use
+        val snapshot = customers.get(Source.SERVER).await()
+        // getLong reads each document's "id" field; ?: 0L covers a missing field and an empty collection
+        val highestId: Long = snapshot.documents.maxOfOrNull { it.getLong("id") ?: 0L } ?: 0L
+
+        // Builds the new customer with the next id
+        val customer = Customer(
+            id = (highestId + 1).toInt(),
+            name = name,
+            location = location,
+            balance = balance
+        )
+
+        // Document id matches the customer id, like the seeded rows
+        customers.document(customer.id.toString()).set(customer).await()
+        return customer
     }
 }
