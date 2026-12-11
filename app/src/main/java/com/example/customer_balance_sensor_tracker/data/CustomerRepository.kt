@@ -54,4 +54,12 @@ class CustomerRepository {
         customers.document(customer.id.toString()).set(customer).await()
         return customer
     }
+
+    // Reads every customer from the server, ordered by id
+    suspend fun getAllCustomers(): List<Customer> {
+        // Source.SERVER makes failures throw instead of returning stale cached data
+        val snapshot = customers.get(Source.SERVER).await()
+        // Converts each document into a Customer object using its field names
+        return snapshot.toObjects(Customer::class.java).sortedBy { it.id }
+    }
 }
