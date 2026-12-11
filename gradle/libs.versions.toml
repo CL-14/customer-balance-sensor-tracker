@@ -12,6 +12,7 @@ composeBom = "2026.02.01"
 firebaseBom = "35.2.0"
 # Version of the plugin that reads google-services.json at build time
 googleServices = "4.6.0"
+coroutines = "1.11.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -33,6 +34,9 @@ androidx-compose-material3 = { group = "androidx.compose.material3", name = "mat
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 # Cloud Firestore client
 firebase-firestore = { group = "com.google.firebase", name = "firebase-firestore" }
+
+# Lets suspend functions wait for Firebase
+kotlinx-coroutines-play-services = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-play-services", version.ref = "coroutines" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
