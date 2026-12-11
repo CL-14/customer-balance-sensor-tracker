@@ -12,11 +12,25 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.customer_balance_sensor_tracker.ui.theme.CustomerbalancesensortrackerTheme
+import android.util.Log
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import com.example.customer_balance_sensor_tracker.Data.CustomerRepository
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Starts a coroutine tied to this screen; await() suspends it without blocking the UI
+        lifecycleScope.launch {
+            try {
+                CustomerRepository().seedIfEmpty()
+                Log.d("CustomerSeed", "Seed check finished")
+            } catch (e: Exception) {
+                // Logged so rule or network problems show up in Logcat instead of failing silently
+                Log.e("CustomerSeed", "Seeding failed", e)
+            }
+        }
         setContent {
             CustomerbalancesensortrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
