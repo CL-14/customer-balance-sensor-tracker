@@ -16,7 +16,7 @@ import android.util.Log
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import com.example.customer_balance_sensor_tracker.data.CustomerRepository
-import com.example.customer_balance_sensor_tracker.ui.CustomerEntryScreen
+import com.example.customer_balance_sensor_tracker.ui.AppContent
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,8 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CustomerbalancesensortrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    CustomerEntryScreen(modifier = Modifier.padding(innerPadding))
-                }
+                    AppContent(modifier = Modifier.padding(innerPadding))                }
             }
         }
     }
