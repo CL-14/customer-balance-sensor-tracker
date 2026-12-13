@@ -16,12 +16,17 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.remember
 
 // Top-level layout: a two-button tab bar and the screen it selects
 @Composable
 fun AppContent(modifier: Modifier = Modifier) {
     // 0 = customers, 1 = bitcoin price, saved so rotating the phone keeps the tab
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }
+
+    // Captured prices live here, not in the price screen, so they survive switching tabs
+    val capturedPrices = remember { mutableStateListOf<Double>() }
 
     Column(modifier = modifier.fillMaxSize()) {
         // Tab bar: one button per screen, side by side with a small gap
@@ -38,8 +43,8 @@ fun AppContent(modifier: Modifier = Modifier) {
             // Customer form, list and total balance
             CustomerEntryScreen(modifier = Modifier.weight(1f))
         } else {
-            // Live bitcoin price from the API
-            PriceScreen(modifier = Modifier.weight(1f))
+            // Live bitcoin price, capture button and average
+            PriceScreen(captured = capturedPrices, modifier = Modifier.weight(1f))
         }
     }
 }
